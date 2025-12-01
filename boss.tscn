@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://bv8r5gj6qcym4"]
+
+[ext_resource type="Script" uid="uid://ceoeqnonhdelw" path="res://ReimBoss.gd" id="1_ehd3w"]
+[ext_resource type="Texture2D" uid="uid://cfxrkpfwa372g" path="res://pl00/boss/boss_reimu.png" id="2_ek3jc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktfjl"]
+atlas = ExtResource("2_ek3jc")
+region = Rect2(264, 0, 88, 79)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g005"]
+atlas = ExtResource("2_ek3jc")
+region = Rect2(176, 0, 88, 79)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wabxv"]
+atlas = ExtResource("2_ek3jc")
+region = Rect2(88, 0, 88, 79)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc3nl"]
+atlas = ExtResource("2_ek3jc")
+region = Rect2(0, 0, 88, 79)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e3ul0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktfjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3g005")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wabxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc3nl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jb854"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwj2l"]
+size = Vector2(80, 78)
+
+[node name="boss" type="Area2D"]
+script = ExtResource("1_ehd3w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-12, 4)
+sprite_frames = SubResource("SpriteFrames_e3ul0")
+frame_progress = 0.501324
+
+[node name="Label" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -57.0
+offset_right = 20.0
+offset_bottom = -34.0
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="PlayerDeadBox" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_jb854")
+
+[node name="rect" type="CollisionShape2D" parent="."]
+position = Vector2(-9, 3)
+shape = SubResource("RectangleShape2D_jwj2l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

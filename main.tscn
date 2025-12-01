@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5d72umsj7om0"]
+
+[ext_resource type="Script" uid="uid://b408s746ebeio" path="res://main.gd" id="1_6q1nn"]
+[ext_resource type="PackedScene" uid="uid://nc2ftxsbkygx" path="res://player.tscn" id="2_a1nxg"]
+[ext_resource type="PackedScene" uid="uid://bv8r5gj6qcym4" path="res://boss.tscn" id="3_7yurx"]
+[ext_resource type="PackedScene" uid="uid://cp8xjwwdn5y5y" path="res://enemybullet.tscn" id="4_wfnuk"]
+[ext_resource type="Script" uid="uid://cnfvrkp48bhuy" path="res://timer.gd" id="5_lquwl"]
+
+[node name="TestChamber" type="Node2D"]
+script = ExtResource("1_6q1nn")
+
+[node name="Player" parent="." instance=ExtResource("2_a1nxg")]
+position = Vector2(320, 360)
+
+[node name="boss" parent="." instance=ExtResource("3_7yurx")]
+position = Vector2(320, 120)
+
+[node name="Area2D" parent="." instance=ExtResource("4_wfnuk")]
+
+[node name="Timer" type="Timer" parent="."]
+script = ExtResource("5_lquwl")
+
+[connection signal="shoot" from="Player" to="." method="_on_player_shoot"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

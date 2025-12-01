@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b42go01e8d3e1"]
+
+[ext_resource type="Script" uid="uid://5abo53tejwkn" path="res://PlayerBullets.gd" id="1_o552f"]
+[ext_resource type="Texture2D" uid="uid://bakla2w88kb02" path="res://pl00/pl0.png" id="2_af2fd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2l268"]
+size = Vector2(10, 14)
+
+[node name="PlayerBullet" type="Area2D"]
+script = ExtResource("1_o552f")
+
+[node name="PlayerBulletSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+rotation = 1.5708
+texture = ExtResource("2_af2fd")
+
+[node name="PlayerBulletHitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2l268")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
